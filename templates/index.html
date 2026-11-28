@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Sensor<span>Monitor.</span></div>
+        <div class="status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="subtitle">IOT MONITORING SYSTEM</p>
+            <h1>Dashboard Monitoring Sensor</h1>
+            <p class="description">
+                Pantau data kelembapan sensor secara real-time.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <div class="card">
+                <p class="card-label">Total Sensor</p>
+                <h2>{{ sensor_data|length }}</h2>
+                <p class="card-info">Sensor terdaftar</p>
+            </div>
+
+            <div class="card">
+                <p class="card-label">Rata-rata Kelembapan</p>
+                <h2>{{ rata_rata }}%</h2>
+                <p class="card-info">Seluruh sensor</p>
+            </div>
+
+            <div class="card">
+                <p class="card-label">Status Sistem</p>
+                <h2 class="online">Online</h2>
+                <p class="card-info">Sistem berjalan</p>
+            </div>
+
+        </section>
+
+        <section class="sensor-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Data Sensor</h2>
+                    <p>Informasi kelembapan setiap sensor</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Sensor</th>
+                            <th>Kelembapan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sensor in sensor_data %}
+                        <tr>
+                            <td>Sensor #{{ sensor.id }}</td>
+                            <td>{{ sensor.kelembapan }}%</td>
+                            <td>
+                                <span class="sensor-status">Aktif</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 SensorMonitor. Built with Flask.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
